@@ -1,0 +1,167 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt 
+% matplotlib inline
+from scipy.stats import norm
+from pandas input scatter_matrix
+import statsmodels.formula.api as smf
+
+fb = pd.DataFrame.from_csv(filename)
+ms = pd.DataFrame.from_csv(filename)
+print(type(fb))
+<class 'pandas.core.frame.DataFrame'>
+
+#run this code to ensure ms stock data is imported 
+print(ms.iloc[0,0])
+
+#instead of pd.DataFrame use pandas.read_csv()
+fb = pd.read_csv('.../filename.csv, index_col = 0)
+
+#Basic structure of DataFrame
+fb.index
+fb.index[0] #the first index
+fb.index [-1] #the last index
+fb.columns
+
+fb.shape #number of rows & columns
+
+#Methods of a dataframe
+fb.tail()
+fb.describe()
+
+Slicing a DataFrame
+.loc     #Selection by label
+.iloc    # Selection by position
+
+
+fb.loc['2015-01-02', 'Close']
+
+fb.iloc[1, 3]
+
+fb.loc['2015-01-01' : '2015-12-31', 'Close']
+
+fb.iloc[624 : , :]
+
+#Visualizing stock price
+fb.loc['2015-01-01' : '2015-12-31', 'Close'].plot() #2015
+fb.loc['2016-01-01' : '2016-12-31', 'Close'].plot() #2016
+fb.loc['2017-01-01' : '2017-12-31', 'Close'].plot() #2017
+fb.loc['2018-01-01' : '2018-12-31', 'Close'].plot() #2018
+
+#Select a single column from a dataframe
+fb['Close']
+
+#Select multiple columns from a dataframe
+fb[['open', 'Close']]
+
+#Creat a new column in a dataframe
+fb['Price1] = fb['Close'].shift(-1)
+#Close price for tommorrow(shift 1 up)
+
+#Create a "Price difference" column
+Price Diff = ((Close price of tommorrow - Close price of today)
+
+fb['PriceDiff] = fb['Price1'] - fb['Close']
+fb.head()
+
+#Create a "Daily Return" Column
+
+Daily Return = Price Difference / Close price of today
+
+fb['Return'] = fb['PriceDiff'] / fb['Close']
+fb.head()
+
+#Create a direction column
+#Rules
+#PriceDiff > 0             up 1
+PriceDiff <= 0             Down -1
+
+#Direction
+#List Comprehension
+fb['Direction'] = [1 if fb.loc [ei, 'PriceDiff'] > 0
+  else -1
+  for ei in fb.index]
+
+#Create a "Moving Average" Column
+fb['Average3'] = (fb['Close'] + fb['Close'].shift(1) + fb['Close'].shift(2))/3
+fb.head()
+
+#Calculate moving average using .rolling()
+fb['MA40] = fb['Close'].rolling(40).mean()
+fb[MA200] = fb['Close'].rolling(200).mean()
+
+
+#Plot moving average
+fb['Close'].plot()
+fb['MA40'].plot()
+fb['MA200'].plot
+
+#Strategy - Fast sinal and slow signal
+
+ms = pd.DataFrame.from_csv(filename.csv)
+ms['MA10'] = ms['Close'].rolling(10).mean()  #fast signal
+
+ms['MA50'] = ms['Close'].rolling(50).mean()  #Slow signal
+
+#Plot the stock price with 2 moving averages
+ms['Close'].plot(legend = True)
+ms['MA10'].plot(legend = True)  #Fast Signal
+ms['MA50'].plot(legend = True)  #Slow Signal
+
+#MA10 > MA50 ----------- buy and hold one share of stock
+
+#long or not
+ms['Shares'] = [1 if ms.loc[ei, 'MA10'] > ms.loc[ei, 'MA50'] else 0
+  for ei in ms.index]
+
+#Daily Profit
+ms['Close1'] = ms['Close'].shift(-1)
+  ms.iloc[500 : 505, :]
+
+ms['Profit'] = [ms.loc[ei, 'Close1'] - ms.loc
+  [ei, 'Close']
+  if ms.loc[ei, 'Shares'] == 1
+  else 0 for ei in ms.index]
+
+ms['Profit'].plot()
+plt.axhline(y=0, color='red')
+
+#cumulative wealth
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
